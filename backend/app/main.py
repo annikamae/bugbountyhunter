@@ -101,6 +101,10 @@ def generate_report(req: ReportRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/")
+def read_root():
+    return {"message": "Bug Bounty Copilot API is running. Visit /docs for documentation."}
+
 @app.get("/health")
 def health_check():
     return {"status": "running", "default_model": DEFAULT_MODEL}
