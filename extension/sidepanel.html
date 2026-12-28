@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Bug Bounty Copilot</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h2>🛡️ Bounty Copilot</h2>
+      <div id="status-indicator" class="offline" title="Backend Status"></div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="audit">Auditor</button>
+      <button class="tab-btn" data-tab="report">Report Writer</button>
+    </div>
+
+    <!-- Auditor Tab -->
+    <div id="audit-tab" class="tab-content active">
+      <div class="control-group">
+        <label>Capture Context:</label>
+        <button id="capture-dom-btn" class="secondary">Capture DOM / Page</button>
+      </div>
+      <div class="control-group">
+        <label>Or Paste Code / Config / Notes:</label>
+        <textarea id="audit-input" placeholder="Paste source code, headers, or snippet here..."></textarea>
+      </div>
+      <div class="control-group">
+        <label>Model:</label>
+        <input type="text" id="audit-model" value="deepseek-coder:6.7b">
+      </div>
+      <button id="run-audit-btn" class="primary">Analyze Security Risks</button>
+
+      <div class="output-container">
+        <h3>Analysis Result</h3>
+        <div id="audit-output" class="result-box">Ready...</div>
+      </div>
+    </div>
+
+    <!-- Report Writer Tab -->
+    <div id="report-tab" class="tab-content">
+      <div class="control-group">
+        <label>Raw Notes & Evidence:</label>
+        <textarea id="report-input" placeholder="Paste raw notes, reproduction steps, request logs..."></textarea>
+      </div>
+      <button id="run-report-btn" class="primary">Generate Report</button>
+
+      <div class="output-container">
+        <h3>Polished Report</h3>
+        <div id="report-output" class="result-box">Ready...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
